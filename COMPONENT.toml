@@ -3,7 +3,7 @@ name = "SigmaOS-genoffice"
 tier = 3
 stability = "beta"
 language = "rust"
-description = "No GitHub description is set; component scope remains unclassified."
+description = "SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides"
 upstream = ["https://github.com/linuxmint/libreoffice-style-mint"]
 
 [contract]
