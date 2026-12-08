@@ -1,0 +1,64 @@
+# SigmaOS-genoffice — Status, Connections & AI Agent Development Rules
+
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-genoffice` | **License:** `GPL-3.0-or-later`
+
+## 1. Current Working Status
+
+- **Description:** SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+- **Working State:** **Implemented & Tested**
+- **Component Metadata:** Name `SigmaOS-genoffice` · Version `0.1.0` · Kind `office` · Category `Office`
+- **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
+- **Test Evidence:** Compiles
+- **Next Milestone:** Verification test suite
+- **Primary Language & Build:** `Rust` (`Cargo.toml`)
+- **Codebase Footprint:** 2 source file(s), 245 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
+- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
+- **CI Workflows:** `ci.yml`
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-genoffice.git` · Last Commit: `e7d5b1f (2026-12-07) ci: add least-privilege permissions (contents: read)` · Dirty Paths: 2
+
+## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+
+- **Provides:** `genoffice-suite`, `format-registry`
+- **Consolidation / Suite Status:** Consolidated into suite `office` (`SigmaOS-office`)
+- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
+- **GitHub Wiki Staging (`wiki/`):** Present (WARNING: contains unreplaced `$comp` placeholder)
+- **Reverse Dependents (0):** None
+- **Declared Dependencies (0, 0 unresolved):**
+- None declared (`depends_on = []`).
+
+## 3. AI Agent Rules for Future Development
+
+### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+
+- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
+- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
+- **Verification Gate:** Before marking any change done:
+  - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
+  - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
+- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+
+### 3.2 Domain-Specific Rules (Office Suite, Documents, Spreadsheets & Publishing)
+
+Architectural and reliability patterns inspired by mature open-source components in this domain:
+
+- **Comparable Open-Source Inspirations:** LibreOffice & ONLYOFFICE (ODF/OOXML document models); Typst & Pandoc (incremental layout & AST format conversion); Thunderbird / CalDAV-IMAP (local-first mail & calendar sync).
+
+- Keep the document AST/model strictly decoupled from rendering and export backends (PDF/HTML/ODF/OOXML).
+- Follow SigmaOS offline-first, zero-CDN web/app standards: bundle all fonts, icons, and scripts locally.
+- Maintain deterministic round-trip import/export tests so formatting and formulas never silently drop data.
+- Protect against zip-bombs, XXE, and malformed embedded macros when parsing external documents.
+
+## 4. Future Development Plan (Open-Source Inspired Roadmap)
+
+### 4.1 Immediate Actions (Stabilize & Verify)
+
+- [ ] Replace `$comp` template placeholders in `wiki/` and sync to the SigmaOS GitHub Wiki.
+- [ ] Deliver declared next milestone: Verification test suite.
+
+### 4.2 Architecture & Feature Roadmap (Office Suite, Documents, Spreadsheets & Publishing)
+
+1. Decouple canonical document AST from ODF/OOXML/PDF/Markdown renderers with round-trip fidelity tests (Typst/Pandoc pattern).
+2. Ensure 100% offline-first local asset bundling (zero CDN) and sandboxed parsing for untrusted documents.
+3. Integrate unified suite IPC with `SigmaOS-office` for seamless cross-app linking.
