@@ -1,6 +1,6 @@
 ---
 name: sigmaos-genoffice-maintenance
-description: Maintain SigmaOS-genoffice (system): SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+description: "Maintain SigmaOS-genoffice (system): SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides"
 ---
 
 # SigmaOS-genoffice Maintenance & Parity Skill
