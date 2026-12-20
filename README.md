@@ -24,8 +24,8 @@ Wiki documentation is available in the SigmaOS Wiki Staging repository:
 
 Related SigmaOS **Office** repositories:
 
-- [SigmaOS-betteroffice](../SigmaOS-betteroffice/README.md) — SigmaOS BetterOffice suite
-- [SigmaOS-iloveapi](../SigmaOS-iloveapi/README.md) — SigmaOS iLoveAPI / PDF & media utilities
-- [SigmaOS-libreoffice](../SigmaOS-libreoffice/README.md) — SigmaOS LibreOffice integration
-- [SigmaOS-onlyoffice](../SigmaOS-onlyoffice/README.md) — SigmaOS OnlyOffice integration
-- [SigmaOS-craft](../SigmaOS-craft/README.md) — SigmaOS Craft creative & productivity suite
+- [SigmaOS-betteroffice](https://github.com/AaryanSinghChauhan09/SigmaOS-betteroffice) — SigmaOS BetterOffice suite
+- [SigmaOS-iloveapi](https://github.com/AaryanSinghChauhan09/SigmaOS-iloveapi) — SigmaOS iLoveAPI / PDF & media utilities
+- [SigmaOS-libreoffice](https://github.com/AaryanSinghChauhan09/SigmaOS-libreoffice) — SigmaOS LibreOffice integration
+- [SigmaOS-onlyoffice](https://github.com/AaryanSinghChauhan09/SigmaOS-onlyoffice) — SigmaOS OnlyOffice integration
+- [SigmaOS-craft](https://github.com/AaryanSinghChauhan09/SigmaOS-craft) — SigmaOS Craft creative & productivity suite
