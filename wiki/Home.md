@@ -4,7 +4,7 @@ SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, shee
 
 ## Overview
 
-`SigmaOS-genoffice` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-genoffice` — SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
