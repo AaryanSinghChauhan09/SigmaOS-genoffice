@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-genoffice
 - **Description:** SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
-- **Implementation:** Rust crate — 2 source file(s), ~237 LOC
+- **Implementation:** Rust — 3 source file(s), ~261 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: regenerate README with status/consolidation info (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 

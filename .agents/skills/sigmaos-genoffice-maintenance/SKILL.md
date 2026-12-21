@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-genoffice` code, tests, manifests, or
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "genoffice-suite", "format-registry" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** Compiles
+- **Next Milestone:** Verification test suite
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 69e5d91; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
