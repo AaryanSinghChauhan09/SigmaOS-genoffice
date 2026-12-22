@@ -4,7 +4,7 @@ SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, shee
 
 ## Component contract
 
-- **Provides:** genoffice-suite, format-registry
+- **Provides:** `genoffice-suite`, `format-registry`
 - **Maturity:** Implemented
 - **Language:** rust
 
