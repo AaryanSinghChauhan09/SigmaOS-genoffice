@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+- **Description:** Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-genoffice` · Version `0.1.0` · Kind `office` · Category `Office`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

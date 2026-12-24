@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-genoffice
-- **Description:** SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+- **Description:** Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 - **Implementation:** Rust — 3 source file(s), ~261 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1

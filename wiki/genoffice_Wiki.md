@@ -1,6 +1,6 @@
 # SigmaOS-genoffice Component Wiki
 
-SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 
 ## Component contract
 

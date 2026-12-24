@@ -1,10 +1,10 @@
 # SigmaOS-genoffice
 
-SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 
 ## Overview
 
-`SigmaOS-genoffice` — SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides. It follows the fleet-wide
+`SigmaOS-genoffice` — Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

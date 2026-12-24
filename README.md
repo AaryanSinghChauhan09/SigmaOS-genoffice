@@ -1,6 +1,6 @@
 # SigmaOS-genoffice
 
-- **Description:** SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+- **Description:** Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~237 non-empty LOC
 - **Tests:** `tests/` present

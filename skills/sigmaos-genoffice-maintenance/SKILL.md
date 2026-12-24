@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-genoffice` code, tests, manifests, or
 |-------|-------|
 | **Name** | `SigmaOS-genoffice` |
 | **Kebab** | `genoffice` |
-| **Description** | SigmaOS office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides |
+| **Description** | Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |
