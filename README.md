@@ -2,9 +2,20 @@
 
 - **Description:** Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 - **Language:** rust · **Maturity:** Implemented
-- **Implementation:** Rust crate — 2 source file(s), ~237 non-empty LOC
+- **Implementation:** Rust crate — 2 source file(s), ~354 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `genoffice-suite`, `format-registry`
+
+## CLI
+
+```
+usage: sigmaos-genoffice <command> [args]
+commands:
+inspect <FILE> [--json]         detect format and MIME type
+export-pwa --out DIR [--json]   write zero-CDN offline GenOffice PWA bundle
+serve [--port N]                serve GenOffice PWA on 127.0.0.1 (default: 8422)
+--version, -V | --help, -h
+```
 
 ## Next milestone
 
@@ -18,7 +29,7 @@ Compiles
 
 ```sh
 cargo build --release
-cargo run --release --
+cargo run --release -- --help
 # or install: cargo install --path .
 ```
 
