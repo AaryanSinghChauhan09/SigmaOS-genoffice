@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SigmaOS GenOffice — Offline Suite</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#111827;--panel:#1f2937;--fg:#f9fafb;--muted:#9ca3af;--accent:#059669;--border:#374151}
+.light{--bg:#f9fafb;--panel:#ffffff;--fg:#111827;--muted:#4b5563;--accent:#059669;--border:#d1d5db}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;height:100vh}
+header{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+header h1{font-size:15px;margin:0 12px 0 0}
+button,input{background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;display:flex;overflow:hidden}
+.pane{flex:1;padding:16px;overflow:auto;display:none}.pane.active{display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:74vh}
+textarea{width:100%;height:100%;background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:14px;font-family:monospace;resize:none}
+.preview{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;overflow:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+td,th{border:1px solid var(--border);padding:6px 8px}
+td input{width:100%;border:none;background:transparent}
+@media print{header{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SigmaOS GenOffice</h1>
+  <button class="tab active" data-tab="markdown">Docs / Markdown</button>
+  <button class="tab" data-tab="html">HTML</button>
+  <button class="tab" data-tab="sheet">Sheet</button>
+  <button class="tab" data-tab="slides">Slides</button>
+  <span style="flex:1"></span>
+  <button id="printBtn">Print / PDF</button>
+  <button id="themeBtn">Theme</button>
+</header>
+<main>
+  <section id="markdown" class="pane active">
+    <div class="split">
+      <textarea id="mdIn" placeholder="# SigmaOS GenOffice&#10;Write Markdown offline..."></textarea>
+      <div id="mdOut" class="preview"></div>
+    </div>
+  </section>
+  <section id="html" class="pane">
+    <div class="split">
+      <textarea id="htmlIn" placeholder="<h2>Hello SigmaOS</h2>"></textarea>
+      <div id="htmlOut" class="preview"></div>
+    </div>
+  </section>
+  <section id="sheet" class="pane">
+    <button id="addRowBtn" style="margin-bottom:8px">+ Row</button>
+    <table id="sheetTbl"></table>
+  </section>
+  <section id="slides" class="pane">
+    <textarea id="slideIn" style="height:68vh" placeholder="Slide 1&#10;---&#10;Slide 2"></textarea>
+  </section>
+</main>
+<script>
+const KEY='sigmaos_genoffice_v1';
+const st=JSON.parse(localStorage.getItem(KEY)||'null')||{md:'# SigmaOS GenOffice\n- Offline-first\n- Zero-CDN',html:'<h2>Offline HTML Preview</h2><p>Saved locally.</p>',sheet:[['Key','Value'],['Suite','GenOffice']],slides:'Slide 1: Overview\n---\nSlide 2: Offline Ready'};
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');}
+function renderMd(t){
+  return t.split('\n').map(l=>{
+    if(l.startsWith('### ')) return '<h3>'+esc(l.slice(4))+'</h3>';
+    if(l.startsWith('## ')) return '<h2>'+esc(l.slice(3))+'</h2>';
+    if(l.startsWith('# ')) return '<h1>'+esc(l.slice(2))+'</h1>';
+    if(l.startsWith('- ')) return '<li>'+esc(l.slice(2))+'</li>';
+    return '<p>'+esc(l)+'</p>';
+  }).join('');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById(b.dataset.tab).classList.add('active');
+});
+const mdIn=document.getElementById('mdIn'), mdOut=document.getElementById('mdOut');
+mdIn.value=st.md; mdOut.innerHTML=renderMd(st.md);
+mdIn.oninput=()=>{st.md=mdIn.value; mdOut.innerHTML=renderMd(st.md); save();};
+const hIn=document.getElementById('htmlIn'), hOut=document.getElementById('htmlOut');
+hIn.value=st.html; hOut.textContent=st.html;
+hIn.oninput=()=>{st.html=hIn.value; hOut.textContent=st.html; save();};
+function renderSheet(){
+  const t=document.getElementById('sheetTbl'); t.innerHTML='';
+  st.sheet.forEach((row,r)=>{
+    const tr=document.createElement('tr');
+    row.forEach((v,c)=>{
+      const td=document.createElement(r===0?'th':'td');
+      const inp=document.createElement('input'); inp.value=v;
+      inp.oninput=()=>{st.sheet[r][c]=inp.value; save();};
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+}
+document.getElementById('addRowBtn').onclick=()=>{st.sheet.push(['','']); save(); renderSheet();};
+const sIn=document.getElementById('slideIn'); sIn.value=st.slides; sIn.oninput=()=>{st.slides=sIn.value; save();};
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('themeBtn').onclick=()=>document.body.classList.toggle('light');
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderSheet();
+</script>
+</body>
+</html>

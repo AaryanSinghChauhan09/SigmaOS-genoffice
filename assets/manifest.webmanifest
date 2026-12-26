@@ -1,0 +1,9 @@
+{
+  "name": "SigmaOS GenOffice",
+  "short_name": "GenOffice",
+  "description": "Offline-first zero-CDN office suite for Docs, HTML, Markdown, PDF, Sheet, and Slides",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#059669"
+}
