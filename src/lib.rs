@@ -157,44 +157,6 @@ pub fn serve_pwa(port: u16) -> std::io::Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn document_mime_type_pdf() {
-        let doc = GenOfficeDocument::new(
-            PathBuf::from("report.pdf"),
-            DocumentFormat::Pdf,
-            "Annual Report",
-        );
-        assert_eq!(doc.mime_type(), "application/pdf");
-    }
-    #[test]
-    fn suite_register_and_lookup() {
-        let mut suite = GenOfficeSuite::new();
-        suite.register_app("genoffice-docs");
-        assert!(suite.has_app("genoffice-docs"));
-        assert!(!suite.has_app("genoffice-sheet"));
-    }
-    #[test]
-    fn format_detected_from_extension() {
-        assert_eq!(
-            DocumentFormat::from_extension("ODT"),
-            Some(DocumentFormat::Odf)
-        );
-        assert_eq!(
-            DocumentFormat::from_path(&PathBuf::from("/docs/report.docx")),
-            Some(DocumentFormat::Ooxml)
-        );
-        assert_eq!(
-            DocumentFormat::from_path(&PathBuf::from("/notes/readme.md")),
-            Some(DocumentFormat::Markdown)
-        );
-        assert_eq!(DocumentFormat::from_path(&PathBuf::from("/bin/tool")), None);
-        assert_eq!(DocumentFormat::from_extension("xyz"), None);
-    }
-}
-
-#[cfg(test)]
 mod genoffice_extra_tests {
     use super::*;
     use std::path::PathBuf;
@@ -245,5 +207,43 @@ mod genoffice_extra_tests {
         // Act & Assert
         assert_eq!(f1, f2);
         assert_ne!(f1, f3);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn document_mime_type_pdf() {
+        let doc = GenOfficeDocument::new(
+            PathBuf::from("report.pdf"),
+            DocumentFormat::Pdf,
+            "Annual Report",
+        );
+        assert_eq!(doc.mime_type(), "application/pdf");
+    }
+    #[test]
+    fn suite_register_and_lookup() {
+        let mut suite = GenOfficeSuite::new();
+        suite.register_app("genoffice-docs");
+        assert!(suite.has_app("genoffice-docs"));
+        assert!(!suite.has_app("genoffice-sheet"));
+    }
+    #[test]
+    fn format_detected_from_extension() {
+        assert_eq!(
+            DocumentFormat::from_extension("ODT"),
+            Some(DocumentFormat::Odf)
+        );
+        assert_eq!(
+            DocumentFormat::from_path(&PathBuf::from("/docs/report.docx")),
+            Some(DocumentFormat::Ooxml)
+        );
+        assert_eq!(
+            DocumentFormat::from_path(&PathBuf::from("/notes/readme.md")),
+            Some(DocumentFormat::Markdown)
+        );
+        assert_eq!(DocumentFormat::from_path(&PathBuf::from("/bin/tool")), None);
+        assert_eq!(DocumentFormat::from_extension("xyz"), None);
     }
 }
