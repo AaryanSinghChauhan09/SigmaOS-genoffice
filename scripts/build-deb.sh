@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
- Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
+ SigmaOS component: Office-document suite meta-component — docs, HTML, Markdown, PDF, sheets, slides
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
