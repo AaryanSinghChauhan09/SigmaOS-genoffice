@@ -1,6 +1,7 @@
 ## SigmaOS-genoffice
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-genoffice — Development Plan
 - [genoffice_Wiki](genoffice_Wiki.md) — SigmaOS-genoffice Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-genoffice — Regression Matrix
 - [SIGMAOS-GENOFFICE_Wiki](SIGMAOS-GENOFFICE_Wiki.md) — SigmaOS-SigmaOS-genoffice Component Wiki
